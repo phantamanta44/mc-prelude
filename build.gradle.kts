@@ -1,7 +1,7 @@
 import com.gtnewhorizons.retrofuturagradle.mcp.ReobfuscatedJar
 
 plugins {
-    id("st.evening.mc.prelude.build") version "1.0.1"
+    id("st.evening.mc.prelude.build") version "1.0.2"
     id("st.evening.kt.invokecontrol") version "2.4.20-0.1.0"
     id("io.kotest") version "6.1.11"
     id("maven-publish")
