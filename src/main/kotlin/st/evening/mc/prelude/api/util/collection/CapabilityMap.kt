@@ -1,10 +1,14 @@
 package st.evening.mc.prelude.api.util.collection
 
+import net.minecraft.util.EnumFacing
 import net.minecraftforge.common.capabilities.Capability
+import net.minecraftforge.common.capabilities.ICapabilityProvider
 import st.evening.mc.prelude.api.util.game.CapabilityCollectionVisitor
 import st.evening.mc.prelude.api.util.game.CapabilityVisitor
 
-class CapabilityMap(private val backing: MutableMap<Capability<*>, Any> = mutableMapOf()) : CapabilityVisitor {
+class CapabilityMap(private val backing: MutableMap<Capability<*>, Any> = mutableMapOf()) :
+    CapabilityVisitor, ICapabilityProvider {
+
     val size: Int
         get() = backing.size
 
@@ -23,7 +27,11 @@ class CapabilityMap(private val backing: MutableMap<Capability<*>, Any> = mutabl
     @Suppress("UNCHECKED_CAST")
     operator fun <T : Any> get(capability: Capability<T>): T? = backing[capability] as? T
 
+    override fun <T : Any> getCapability(capability: Capability<T>, facing: EnumFacing?): T? = get(capability)
+
     operator fun contains(capability: Capability<*>): Boolean = capability in backing
+
+    override fun hasCapability(capability: Capability<*>, facing: EnumFacing?): Boolean = contains(capability)
 
     @Suppress("UNCHECKED_CAST")
     fun <T : Any> remove(capability: Capability<T>): T? = backing.remove(capability) as? T
