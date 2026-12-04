@@ -41,6 +41,8 @@ object MathsHelper {
     const val PI_F: Float = PI.toFloat()
     const val D2R: Double = PI / 180.0
     const val D2R_F: Float = PI_F / 180F
+    const val R2D: Double = 180.0 / PI
+    const val R2D_F: Float = 180F / PI_F
 
     fun lerp(from: Float, to: Float, progress: Float): Float = from + (to - from) * progress
     fun lerp(from: Double, to: Double, progress: Double): Double = from + (to - from) * progress

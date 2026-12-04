@@ -1,5 +1,6 @@
 package st.evening.mc.prelude.api.util.render
 
+import net.minecraft.client.Minecraft
 import net.minecraft.client.renderer.BufferBuilder
 import net.minecraft.client.renderer.GlStateManager
 import net.minecraft.client.renderer.OpenGlHelper
@@ -100,6 +101,19 @@ object RenderingHelper { // would have preferred RenderHelper but that clashes w
             EnumFacing.WEST -> GlStateManager.rotate(270F, 0F, 1F, 0F)
             EnumFacing.UP -> GlStateManager.rotate(90F, 1F, 0F, 0F)
             EnumFacing.DOWN -> GlStateManager.rotate(-90F, 1F, 0F, 0F)
+        }
+    }
+
+    fun rotateBillboard() {
+        val mc = Minecraft.getMinecraft()
+        mc.renderViewEntity?.let {
+            if (mc.gameSettings.thirdPersonView == 2) {
+                GlStateManager.rotate(180F - it.rotationYaw, 0F, 1F, 0F)
+                GlStateManager.rotate(-it.rotationPitch, 1F, 0F, 0F)
+            } else {
+                GlStateManager.rotate(-it.rotationYaw, 0F, 1F, 0F)
+                GlStateManager.rotate(it.rotationPitch, 1F, 0F, 0F)
+            }
         }
     }
 
